@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyanshu Vinod Gourikar | Mechanical Design Engineer & CAD Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b111a;
+      --surface: #121c2b;
+      --surface-2: #182538;
+      --text: #eef4fb;
+      --muted: #9eb0c7;
+      --accent: #22d3ee;
+      --accent-2: #38bdf8;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      background: linear-gradient(135deg, rgba(34,211,238,0.12), rgba(56,189,248,0.05));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(34, 211, 238, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin-bottom: 10px; }
+    .subtitle { color: var(--muted); font-size: 1rem; max-width: 780px; margin-bottom: 18px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 28px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h3 { font-size: 1rem; color: var(--accent-2); margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      color: #061018;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .project img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: var(--surface-2);
+      cursor: pointer;
+    }
+    .project-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .project-code { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+    .project-title { font-size: 1.05rem; margin-bottom: 6px; }
+    .project-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
+    .thumbs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .thumb-btn {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .thumb-btn.active { border-color: var(--accent); color: var(--accent); }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 14, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+    .modal.open { display: flex; }
+    .modal-content {
+      max-width: 900px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .modal-content img { max-width: 100%; max-height: 75vh; border-radius: 8px; }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .close-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="tag">Mechanical Design & CAD Engineering Portfolio</span>
+      <h1>Priyanshu Vinod Gourikar</h1>
+      <p class="subtitle">
+        Mechanical Design Engineer & CAD Software Trainer (1.6+ Years Experience) based in Nagpur, Maharashtra.
+        Specialized in 3D CAD assembly modeling, water ride & structural routing for Spectrum Water Rides Pvt. Ltd.,
+        2D fabrication drawings with ASME Y14.5 GD&amp;T, and mechanical/CAM assemblies.
+      </p>
+      <div class="meta-row">
+        <span class="pill">Location: Nagpur, Maharashtra, India</span>
+        <span class="pill">Experience: 1.6+ Years</span>
+        <span class="pill">CAD Tools: SolidWorks, AutoCAD, CATIA V5, Siemens NX, Creo</span>
+        <span class="pill">Standards: ASME Y14.5 GD&amp;T, ISO MMGS</span>
+      </div>
+    </header>
+
+    <h2>Core CAD &amp; Engineering Capabilities</h2>
+    <div class="skills-grid">
+      <div class="card">
+        <h3>3D CAD &amp; Surface Modeling</h3>
+        <p>SolidWorks (Certified), CATIA V5 (Essentials), Siemens NX (Essentials), PTC Creo, and AutoCAD for parametric parts &amp; complex assemblies.</p>
+      </div>
+      <div class="card">
+        <h3>Water Rides &amp; Structural Frames</h3>
+        <p>Multi-lane slides, funnel &amp; bowl flumes, interactive aqua play towers, support columns, boarding stairs, and layout planning.</p>
+      </div>
+      <div class="card">
+        <h3>Mechanical, Automotive &amp; CAM</h3>
+        <p>Tubular spaceframe chassis &amp; suspension, multi-axis robotic arm assemblies, fasteners, and NX multi-blade impeller CAM toolpaths.</p>
+      </div>
+      <div class="card">
+        <h3>2D Drafting &amp; Mentorship</h3>
+        <p>Manufacturing drawings, GD&amp;T tolerance callouts, BOM preparation, and hands-on CAD software training.</p>
+      </div>
+    </div>
+
+    <h2>CAD &amp; CAM Project Showcase</h2>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All Projects (16)</button>
+      <button class="filter-btn" data-filter="spectrum">Spectrum Water Rides (11)</button>
+      <button class="filter-btn" data-filter="mechanical">Mechanical, Auto &amp; CAM (5)</button>
+    </div>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+
+  <div class="modal" id="imgModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-content">
+      <div class="modal-top">
+        <strong id="modalTitle">CAD Preview</strong>
+        <button class="close-btn" onclick="closeModal()">Close</button>
+      </div>
+      <img id="modalImg" src="" alt="CAD Render Preview" />
+    </div>
+  </div>
+
+  <script>
+    const projects = [
+      { code: "SWR-01", cat: "spectrum", title: "4-Lane Racing & Crossover Tube Slide", desc: "Multi-lane racing chute with overhead crossover tube loops and structural tower supports.", imgs: ["1000154169.png", "1000154170.png"] },
+      { code: "SWR-02", cat: "spectrum", title: "Pirate Ship Interactive Water Play Complex", desc: "Tipping pirate bucket tower, multi-lane slides, curved chutes, boarding stairs, and top deck layout.", imgs: ["1000154161.png", "1000154162.png", "1000154163.png"] },
+      { code: "SWR-03", cat: "spectrum", title: "Giant Space Bowl & Serpentine Entry Flume", desc: "High-banked bowl ride paired with a serpentine entry flume and support framework.", imgs: ["1000154165.png", "1000154166.png"] },
+      { code: "SWR-04", cat: "spectrum", title: "Boom-Arc / Half-Pipe Wave Flume Assembly", desc: "Elevated platform, stair access, enclosed tube entry, and curved wave flume with support posts.", imgs: ["1000154153.png", "1000154152.png"] },
+      { code: "SWR-05", cat: "spectrum", title: "Swept Wave Wall & Orbital Entry Slide", desc: "Swept wave wall geometry with helical entry tube and structural support grid.", imgs: ["1000154150.png", "1000154151.png"] },
+      { code: "SWR-06", cat: "spectrum", title: "Dual-Helix Tube & Twin Racing Lanes", desc: "Twin straight racing lanes paired with curved tube loops and multi-color flume routing.", imgs: ["1000154168.png", "1000154167.png"] },
+      { code: "SWR-07", cat: "spectrum", title: "6-Lane Multi-Track Water Slide Complex", desc: "Top layout plan showing parallel racing tracks, curved chutes, and launch deck integration.", imgs: ["1000154160.png"] },
+      { code: "SWR-08", cat: "spectrum", title: "Tornado Funnel & Serpentine Tube System (View A)", desc: "Conical funnel chamber integrated with serpentine tube flumes and structural columns.", imgs: ["1000154154.png"] },
+      { code: "SWR-09", cat: "spectrum", title: "Tornado Funnel & Serpentine Tube System (View B)", desc: "Alternative elevation and routing perspective of the conical funnel and dual serpentine flumes.", imgs: ["1000154155.png"] },
+      { code: "SWR-10", cat: "spectrum", title: "Dual Funnel & Multi-Level Aqua Tower", desc: "Multi-tier play structure with themed towers, slides, ladders, and funnel flume connections.", imgs: ["1000154158.png"] },
+      { code: "SWR-11", cat: "spectrum", title: "Multi-Deck Slide Tower & Top Routing Plan", desc: "Dual-level launch decks, parallel open/tube slides, and orthographic top layout plan.", imgs: ["1000154159.png", "1000154157.png"] },
+      { code: "ME-01", cat: "mechanical", title: "Off-Road Tubular Spaceframe Buggy", desc: "Tubular roll-cage chassis, bucket seats, suspension linkages, and wheel assembly.", imgs: ["1000154191.jpg", "1000154190.jpg"] },
+      { code: "ME-02", cat: "mechanical", title: "Formula-Style Tubular Spaceframe Chassis", desc: "Front/side structural truss layout with main roll hoop and driver cockpit bay.", imgs: ["1000154188.png", "1000154189.png"] },
+      { code: "ME-03", cat: "mechanical", title: "Multi-Axis Articulated Robotic Arm", desc: "Rotating base, servo brackets, linkages, and mechanical gripper end-effector assembly.", imgs: ["1000153858.png", "1000153856.png"] },
+      { code: "ME-04", cat: "mechanical", title: "Multi-Blade Impeller & NX CAM Toolpaths", desc: "Siemens NX multi-blade roughing and finishing toolpaths on a centrifugal impeller.", imgs: ["1000154185.jpg", "1000154184.jpg"] },
+      { code: "ME-05", cat: "mechanical", title: "Hex-Washer Self-Drilling Fasteners", desc: "Detailed 3D thread, drill-point, and hex-flange fastener models.", imgs: ["1000154186.png", "1000154187.png"] }
+    ];
+
+    const grid = document.getElementById("projectsGrid");
+
+    function renderProjects(filter = "all") {
+      grid.innerHTML = "";
+      projects
+        .filter(p => filter === "all" || p.cat === filter)
+        .forEach((p, idx) => {
+          const card = document.createElement("div");
+          card.className = "project";
+          const mainImgId = `main-img-${idx}`;
+          card.innerHTML = `
+            <img id="${mainImgId}" src="${p.imgs[0]}" alt="${p.title}" onclick="openModal('${p.code} — ${p.title}', this.src)" />
+            <div class="project-body">
+              <div>
+                <div class="project-code">${p.code}</div>
+                <div class="project-title">${p.title}</div>
+                <div class="project-desc">${p.desc}</div>
+              </div>
+              <div class="thumbs">
+                ${p.imgs.map((img, i) => `
+                  <button class="thumb-btn ${i === 0 ? "active" : ""}" onclick="switchView('${mainImgId}', '${img}', this)">
+                    View ${i + 1}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+    }
+
+    function switchView(imgId, src, btn) {
+      document.getElementById(imgId).src = src;
+      btn.parentElement.querySelectorAll(".thumb-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function openModal(title, src) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalImg").src = src;
+      document.getElementById("imgModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("imgModal").classList.remove("open");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    renderProjects();
+  </script>
+</body>
+</html>
